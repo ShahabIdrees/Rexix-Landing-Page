@@ -41,7 +41,7 @@ export function FeaturesSection() {
       <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-medium tracking-[0.18em] text-accent uppercase">
-            Why Rexix
+            Why Vouch
           </p>
           <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Built for the moment between curiosity and checkout

@@ -259,12 +259,12 @@ export function JoinSection() {
                   />
                 </label>
                 <label className="block text-sm text-text-muted">
-                  Why Rexix? <span className="text-zinc-600">(optional)</span>
+                  Why Vouch? <span className="text-zinc-600">(optional)</span>
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     rows={3}
-                    placeholder="What would you use Rexix for?"
+                    placeholder="What would you use Vouch for?"
                     className="mt-1.5 w-full resize-y rounded-xl border border-white/10 bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
                   />
                 </label>

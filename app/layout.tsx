@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans } from "next/font/google";
+import { Syne, DM_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const syne = Syne({
@@ -14,17 +14,24 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
 });
 
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
 export const metadata: Metadata = {
-  title: "Rexix — Honest product reviews, finally",
+  title: "Vouch — Honest product reviews, finally",
   description:
-    "Rexix is the consumer review platform where real experiences cut through marketing noise. Join the beta.",
+    "Vouch is the consumer review platform where real experiences cut through marketing noise. Join the beta.",
   icons: {
-    icon: "/rexix-mark-dark.png",
+    icon: "/vouch-mark-dark.png",
   },
   openGraph: {
-    title: "Rexix — Honest product reviews, finally",
+    title: "Vouch — Honest product reviews, finally",
     description:
-      "Discover products through real consumer reviews. Join the Rexix beta.",
+      "Discover products through real consumer reviews. Join the Vouch beta.",
     type: "website",
   },
 };
@@ -35,7 +42,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${dmSans.variable}`}>
+    <html
+      lang="en"
+      className={`${syne.variable} ${dmSans.variable} ${instrumentSerif.variable}`}
+    >
       <body className="min-h-dvh overflow-x-hidden bg-bg font-[family-name:var(--font-body)] text-text antialiased">
         {children}
       </body>

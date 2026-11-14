@@ -22,7 +22,7 @@ const BEATS = [
     step: "02",
     label: "The receipt",
     title: "Someone already lived with it.",
-    body: "On Rexix, reviews come with photos, context, and the messy middle — heel linings, battery life, what support actually did.",
+    body: "On Vouch, reviews come with photos, context, and the messy middle — heel linings, battery life, what support actually did.",
     Screen: ReviewDetailScreen,
     glow: "rgba(83, 82, 237, 0.32)",
   },
@@ -166,7 +166,7 @@ export function StorySection() {
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20">
           <div>
             <p className="text-sm font-medium tracking-[0.18em] text-accent uppercase">
-              The Rexix loop
+              The Vouch loop
             </p>
             <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
               A story every shopper already knows

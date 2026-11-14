@@ -1,11 +1,11 @@
-# Rexix Landing
+# Vouch Landing
 
-Public marketing site for Rexix — waitlist, beta requests, and a hero that previews the mobile app in iOS device frames.
+Public marketing site for Vouch — waitlist, beta requests, and a hero that previews the mobile app in iOS device frames.
 
 ## Quick start
 
 ```bash
-cd rexix-landing
+cd vouch-landing
 cp .env.example .env.local
 # NEXT_PUBLIC_API_BASE_URL=http://localhost:8359
 
@@ -15,7 +15,7 @@ npm run dev   # http://localhost:3002
 
 ## Backend (required for forms)
 
-In `rexix-api-backend`:
+In `vouch-api-backend`:
 
 ```bash
 cd app

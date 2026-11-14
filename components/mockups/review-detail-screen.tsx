@@ -1,7 +1,7 @@
 import { MessageCircle, Share2, ThumbsDown, ThumbsUp } from "lucide-react";
 import { Stars } from "./stars";
 
-/** Mini recreation of a Rexix review detail / post screen */
+/** Mini recreation of a Vouch review detail / post screen */
 export function ReviewDetailScreen() {
   return (
     <div className="flex h-full flex-col bg-[#121212] text-white">

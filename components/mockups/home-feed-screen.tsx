@@ -25,14 +25,14 @@ const FEED = [
   },
 ];
 
-/** Mini recreation of the Rexix home feed (logo header + review cards) */
+/** Mini recreation of the Vouch home feed (logo header + review cards) */
 export function HomeFeedScreen() {
   return (
     <div className="flex h-full flex-col bg-[#121212] text-white">
       <div className="flex items-center justify-between border-b border-[#333] px-3 py-2">
         <Image
-          src="/rexix-wordmark-dark.png"
-          alt="Rexix"
+          src="/vouch-wordmark-dark.png"
+          alt="Vouch"
           width={78}
           height={22}
           className="object-contain"

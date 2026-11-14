@@ -1,6 +1,6 @@
 import { Stars } from "./stars";
 
-/** Mini recreation of the Rexix product page (hero, stats, reviews) */
+/** Mini recreation of the Vouch product page (hero, stats, reviews) */
 export function ProductScreen() {
   return (
     <div className="flex h-full flex-col bg-[#121212] text-white">

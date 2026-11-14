@@ -27,7 +27,7 @@ async function proxy(req: NextRequest, path: string) {
       {
         error: "UPSTREAM_UNAVAILABLE",
         message:
-          "Marketing API is unreachable. Start rexix-api-backend and apply migration 0025_marketing_leads.",
+          "Marketing API is unreachable. Start vouch-api-backend and apply migration 0025_marketing_leads.",
       },
       { status: 503 },
     );

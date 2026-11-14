@@ -18,6 +18,7 @@
   --radius: 1rem;
   --font-display: "Syne", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
 }
 
 @theme inline {
@@ -36,6 +37,7 @@
   --color-secondary: var(--secondary);
   --font-display: var(--font-display);
   --font-body: var(--font-body);
+  --font-serif: var(--font-serif);
 }
 
 * {

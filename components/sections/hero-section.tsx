@@ -72,13 +72,15 @@ export function HeroSection({ stats }: Props) {
           </div>
 
           <p className="mb-2 font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.28em] text-white/55 uppercase">
-            Rexix
+            Vouch
           </p>
 
           <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.15rem,4.2vw,3.35rem)] leading-[1.02] font-extrabold tracking-tight text-white">
             Know before
             <br />
-            <span className="text-accent">you buy.</span>
+            <span className="font-[family-name:var(--font-serif)] text-[1.08em] font-normal tracking-normal text-accent italic">
+              you buy.
+            </span>
           </h1>
 
           <div className="relative mt-4 h-12 overflow-hidden">

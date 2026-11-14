@@ -39,7 +39,7 @@ export function PhoneStoryCluster({
             ? "h-[min(62vh,480px)] w-full max-w-[400px]"
             : "h-[min(70vh,560px)] w-full max-w-[460px]",
         )}
-        aria-label="Rexix app preview on iPhone"
+        aria-label="Vouch app preview on iPhone"
       >
         {/* Ambient glow behind phones */}
         <div
