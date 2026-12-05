@@ -191,7 +191,7 @@ export function StorySection() {
       </div>
 
       {/* Desktop: scroll-driven sticky story — each chapter gets ~one viewport */}
-      <div className="lg:[min-height:300vh]">
+      <div className="lg:[min-height:240vh]">
       <div className="sticky top-0 hidden min-h-dvh items-center overflow-hidden lg:flex">
         <div
           aria-hidden

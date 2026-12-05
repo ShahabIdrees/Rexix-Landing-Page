@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
@@ -24,20 +23,15 @@ export function SiteNav() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled
-          ? "border-b border-border bg-bg/80 backdrop-blur-xl"
+          ? "border-b border-border bg-bg/90 shadow-sm backdrop-blur-xl"
           : "bg-transparent",
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl 2xl:max-w-[min(92vw,104rem)] items-center justify-between px-5 sm:px-8">
         <a href="/#top" className="flex items-center gap-2">
-          <Image
-            src="/vouch-wordmark-dark.png"
-            alt="Vouch"
-            width={112}
-            height={32}
-            priority
-            className="object-contain"
-          />
+          <span className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-[-0.07em] text-accent">
+            Vouch
+          </span>
         </a>
 
         <nav className="hidden items-center gap-8 text-sm text-text-muted md:flex">

@@ -81,7 +81,7 @@ export function JoinSection() {
   return (
     <section
       id="join"
-      className="relative scroll-mt-20 overflow-hidden border-t border-border py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border bg-bg-soft py-16 sm:py-20"
     >
       {/* Legacy anchors still used in older links */}
       <span id="waitlist" className="absolute -top-20" aria-hidden />

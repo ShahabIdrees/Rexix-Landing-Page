@@ -25,7 +25,7 @@ const STEPS = [
 export function HowItWorksSection() {
   const { dict } = useI18n();
   return (
-    <section id="how" className="relative border-t border-border py-20 sm:py-28">
+    <section id="how" className="relative border-t border-border py-16 sm:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(255,71,87,0.1),transparent_50%)]"
