@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Syne, DM_Sans, Instrument_Serif } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans, Instrument_Serif } from "next/font/google";
+import { ThemeProvider } from "@/components/theme-provider";
+import { I18nProvider } from "@/lib/i18n";
 import "./globals.css";
 
-const syne = Syne({
+const displayFont = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
   weight: ["500", "600", "700", "800"],
@@ -44,10 +46,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${dmSans.variable} ${instrumentSerif.variable}`}
+      className={`${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable}`}
     >
       <body className="min-h-dvh overflow-x-hidden bg-bg font-[family-name:var(--font-body)] text-text antialiased">
-        {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("vouch-theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}document.documentElement.dataset.theme=t;var l=localStorage.getItem("vouch-lang");document.documentElement.dataset.lang=l==="ur"?"ur":"en";document.documentElement.lang=document.documentElement.dataset.lang;document.documentElement.dir=l==="ur"?"rtl":"ltr"}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.lang="en";document.documentElement.dir="ltr"}})()`,
+          }}
+        />
+        <ThemeProvider>
+          <I18nProvider>{children}</I18nProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

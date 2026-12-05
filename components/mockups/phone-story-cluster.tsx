@@ -1,16 +1,26 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { IPhoneFrame } from "@/components/mockups/iphone-frame";
-import { HomeFeedScreen } from "@/components/mockups/home-feed-screen";
-import { ReviewDetailScreen } from "@/components/mockups/review-detail-screen";
-import { ProductScreen } from "@/components/mockups/product-screen";
+import { AppScreenshot } from "@/components/mockups/app-screenshot";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 const FRAMES = [
-  { id: "feed", label: "Scroll the feed", Screen: HomeFeedScreen },
-  { id: "review", label: "Read the truth", Screen: ReviewDetailScreen },
-  { id: "product", label: "Decide with data", Screen: ProductScreen },
+  {
+    id: "feed",
+    light: "/vouch-app-01-home-feed-light.png",
+    dark: "/vouch-app-01-home-feed-dark.png",
+  },
+  {
+    id: "comments",
+    light: "/vouch-app-05-review-comments-light.png",
+    dark: "/vouch-app-05-review-comments-dark.png",
+  },
+  {
+    id: "product",
+    light: "/vouch-app-03-product-details-light.png",
+    dark: "/vouch-app-03-product-details-dark.png",
+  },
 ] as const;
 
 /** Cluster of phones — center active, sides recessed; auto-rotates story */
@@ -21,6 +31,7 @@ export function PhoneStoryCluster({
   className?: string;
   compact?: boolean;
 }) {
+  const { dict } = useI18n();
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -36,10 +47,10 @@ export function PhoneStoryCluster({
           className={cn(
           "relative mx-auto flex items-end justify-center",
           compact
-            ? "h-[min(62vh,480px)] w-full max-w-[400px]"
-            : "h-[min(70vh,560px)] w-full max-w-[460px]",
+            ? "h-[min(64vh,540px)] w-full max-w-[440px]"
+            : "h-[min(76vh,660px)] w-full max-w-[500px]",
         )}
-        aria-label="Vouch app preview on iPhone"
+        aria-label={dict.cluster.aria}
       >
         {/* Ambient glow behind phones */}
         <div
@@ -53,6 +64,7 @@ export function PhoneStoryCluster({
         />
 
         {FRAMES.map((frame, index) => {
+          const text = dict.cluster.frames[index];
           const offset = index - active;
           // wrap offsets into -1, 0, 1 for 3 items
           let slot = offset;
@@ -67,13 +79,11 @@ export function PhoneStoryCluster({
           const z = isCenter ? 30 : 10 - Math.abs(slot);
           const opacity = isCenter ? 1 : 0.55;
 
-          const Screen = frame.Screen;
-
           return (
             <button
               key={frame.id}
               type="button"
-              aria-label={frame.label}
+              aria-label={text.label}
               aria-pressed={isCenter}
               onClick={() => setActive(index)}
               className="absolute bottom-0 left-1/2 origin-bottom transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -90,9 +100,15 @@ export function PhoneStoryCluster({
                     "drop-shadow-[0_30px_60px_rgba(255,71,87,0.25)]",
                 )}
               >
-                <IPhoneFrame>
-                  <Screen />
-                </IPhoneFrame>
+                <div className="relative h-[min(470px,60vh)] w-[231px] sm:h-[min(560px,72vh)] sm:w-[275px] lg:h-[min(600px,78vh)] lg:w-[295px]">
+                  <AppScreenshot
+                    light={frame.light}
+                    dark={frame.dark}
+                    alt={text.alt}
+                    sizes="(max-width: 640px) 235px, (max-width: 1024px) 280px, 300px"
+                    priority={index === 0}
+                  />
+                </div>
               </div>
             </button>
           );
@@ -109,9 +125,9 @@ export function PhoneStoryCluster({
               "h-1.5 rounded-full transition-all duration-500",
               index === active
                 ? "w-8 bg-accent"
-                : "w-1.5 bg-white/25 hover:bg-white/45",
+                : "w-1.5 bg-text/25 hover:bg-text/45",
             )}
-            aria-label={`Show ${frame.label}`}
+            aria-label={`${dict.cluster.show} ${dict.cluster.frames[index].label}`}
           />
         ))}
       </div>
@@ -119,7 +135,7 @@ export function PhoneStoryCluster({
         key={FRAMES[active].id}
         className="animate-fade-up mt-3 text-center text-sm text-text-muted"
       >
-        {FRAMES[active].label}
+        {dict.cluster.frames[active].label}
       </p>
     </div>
   );

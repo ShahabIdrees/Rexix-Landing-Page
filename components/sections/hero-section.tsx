@@ -4,18 +4,16 @@ import { useEffect, useState } from "react";
 import { ArrowDownRight } from "lucide-react";
 import { PhoneStoryCluster } from "@/components/mockups/phone-story-cluster";
 import type { MarketingStats } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 type Props = {
   stats: MarketingStats;
 };
 
-const LINES = [
-  "You almost bought it.",
-  "Then one honest review changed everything.",
-];
-
 export function HeroSection({ stats }: Props) {
+  const { dict } = useI18n();
+  const { hero } = dict;
   const [line, setLine] = useState(0);
   const [entered, setEntered] = useState(false);
 
@@ -26,25 +24,25 @@ export function HeroSection({ stats }: Props) {
 
   useEffect(() => {
     const id = window.setInterval(() => {
-      setLine((i) => (i + 1) % LINES.length);
+      setLine((i) => (i + 1) % hero.lines.length);
     }, 3800);
     return () => window.clearInterval(id);
-  }, []);
+  }, [hero.lines.length]);
 
   const reviewLabel =
     stats.review_count > 0
-      ? `${stats.review_count.toLocaleString()} real reviews live`
-      : "Private beta · seats opening in waves";
+      ? `${stats.review_count.toLocaleString()} ${hero.reviewsLive}`
+      : hero.privateBeta;
 
   return (
     <section
       id="top"
-      className="relative flex h-dvh max-h-dvh flex-col overflow-hidden pt-16"
+      className="relative flex min-h-dvh flex-col overflow-hidden pt-16 pb-14 sm:pb-20"
     >
       {/* Smooth layered halos — multi-stop radials, no grain texture */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[#070708]"
+        className="pointer-events-none absolute inset-0 bg-bg"
       />
       <div
         aria-hidden
@@ -59,7 +57,7 @@ export function HeroSection({ stats }: Props) {
         className="hero-halo hero-halo--soft pointer-events-none absolute top-[30%] left-[30%] h-[45%] w-[45%]"
       />
 
-      <div className="relative mx-auto grid h-full w-full max-w-6xl flex-1 items-center gap-6 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 xl:gap-12">
+      <div className="relative mx-auto grid w-full max-w-6xl flex-1 items-center gap-8 px-5 sm:px-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-8 xl:gap-12 2xl:max-w-[min(92vw,104rem)]">
         <div
           className={cn(
             "max-w-xl transition-all duration-700 ease-out",
@@ -71,20 +69,20 @@ export function HeroSection({ stats }: Props) {
             {reviewLabel}
           </div>
 
-          <p className="mb-2 font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.28em] text-white/55 uppercase">
+          <p className="mb-2 font-[family-name:var(--font-display)] text-xs font-semibold tracking-[0.28em] text-text-muted uppercase">
             Vouch
           </p>
 
-          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.15rem,4.2vw,3.35rem)] leading-[1.02] font-extrabold tracking-tight text-white">
-            Know before
+          <h1 className="font-[family-name:var(--font-display)] text-[clamp(2.15rem,4.2vw,4.25rem)] leading-[1.08] font-extrabold tracking-tight text-text">
+            {hero.titleTop}
             <br />
             <span className="font-[family-name:var(--font-serif)] text-[1.08em] font-normal tracking-normal text-accent italic">
-              you buy.
+              {hero.titleAccent}
             </span>
           </h1>
 
           <div className="relative mt-4 h-12 overflow-hidden">
-            {LINES.map((text, i) => (
+            {hero.lines.map((text, i) => (
               <p
                 key={text}
                 className={cn(
@@ -99,9 +97,8 @@ export function HeroSection({ stats }: Props) {
             ))}
           </div>
 
-          <p className="mt-1 max-w-md text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
-            Photo-backed reviews from real people — not star spam. Scroll a feed
-            that feels social, open a product, and decide with receipts.
+          <p className="mt-1 max-w-md text-sm leading-relaxed text-text-muted sm:text-[15px]">
+            {hero.sub}
           </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -110,23 +107,19 @@ export function HeroSection({ stats }: Props) {
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_40px_rgba(255,71,87,0.35)] transition hover:brightness-110"
             >
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition duration-700 group-hover:translate-x-full" />
-              Get early access
+              {hero.ctaEarly}
             </a>
             <a
               href="#story"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/[0.08]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg-soft px-4 py-2.5 text-sm font-semibold text-text transition hover:border-text/30 hover:bg-bg-card"
             >
-              See the story
+              {hero.ctaStory}
               <ArrowDownRight size={16} />
             </a>
           </div>
 
-          <dl className="mt-7 grid max-w-md grid-cols-3 gap-3 border-t border-white/10 pt-5">
-            {[
-              { k: "Signal", v: "Over noise" },
-              { k: "Photos", v: "Not fluff" },
-              { k: "Brands", v: "Get clarity" },
-            ].map((item, i) => (
+          <dl className="mt-7 grid max-w-md grid-cols-3 gap-3 border-t border-border pt-5">
+            {hero.stats.map((item, i) => (
               <div
                 key={item.k}
                 className={cn(
@@ -140,7 +133,7 @@ export function HeroSection({ stats }: Props) {
                 <dt className="text-[10px] tracking-wide text-accent uppercase">
                   {item.k}
                 </dt>
-                <dd className="mt-0.5 text-sm font-medium text-white/90">
+                <dd className="mt-0.5 text-sm font-medium text-text">
                   {item.v}
                 </dd>
               </div>
@@ -150,12 +143,12 @@ export function HeroSection({ stats }: Props) {
 
         <div
           className={cn(
-            "flex h-full min-h-0 items-center justify-center transition-all duration-1000 ease-out lg:justify-end",
+            "flex min-h-0 items-center justify-center transition-all duration-1000 ease-out lg:justify-end",
             entered ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
           )}
           style={{ transitionDelay: "160ms" }}
         >
-          <PhoneStoryCluster className="w-full max-w-[520px] scale-[0.82] sm:scale-90 lg:scale-100" />
+          <PhoneStoryCluster className="w-full max-w-[560px] scale-90 sm:scale-95 lg:scale-100" />
         </div>
       </div>
     </section>

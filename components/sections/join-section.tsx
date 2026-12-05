@@ -3,32 +3,22 @@
 import { FormEvent, useMemo, useState } from "react";
 import { Bell, Rocket } from "lucide-react";
 import { joinWaitlist, submitBetaRequest, type InterestType } from "@/lib/api";
+import { useI18n } from "@/lib/i18n";
 import { Reveal } from "@/components/ui/reveal";
 import { cn } from "@/lib/utils";
 
 type AccessPath = "notify" | "beta";
 
-const PATHS: {
-  id: AccessPath;
-  icon: typeof Bell;
-  title: string;
-  blurb: string;
-}[] = [
-  {
-    id: "notify",
-    icon: Bell,
-    title: "Notify me",
-    blurb: "Join the waitlist. We’ll email you when a seat opens.",
-  },
-  {
-    id: "beta",
-    icon: Rocket,
-    title: "Apply for beta",
-    blurb: "Want in sooner? Tell us a bit more and we’ll review your request.",
-  },
+const PATHS: { id: AccessPath; icon: typeof Bell }[] = [
+  { id: "notify", icon: Bell },
+  { id: "beta", icon: Rocket },
 ];
 
+const INTERESTS: InterestType[] = ["consumer", "brand", "both"];
+
 export function JoinSection() {
+  const { dict } = useI18n();
+  const j = dict.join;
   const [path, setPath] = useState<AccessPath>("notify");
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
@@ -42,10 +32,10 @@ export function JoinSection() {
 
   const submitLabel = useMemo(() => {
     if (status === "loading") {
-      return path === "notify" ? "Joining…" : "Submitting…";
+      return path === "notify" ? j.submittingNotify : j.submittingBeta;
     }
-    return path === "notify" ? "Join waitlist" : "Submit beta request";
-  }, [path, status]);
+    return path === "notify" ? j.submitNotify : j.submitBeta;
+  }, [path, status, j]);
 
   function resetForm() {
     setEmail("");
@@ -66,10 +56,10 @@ export function JoinSection() {
           full_name: fullName || undefined,
           interest,
         });
-        setFeedback("You're on the waitlist. We'll email you when a spot opens.");
+        setFeedback(j.successNotify);
       } else {
         if (!fullName.trim()) {
-          throw new Error("Please add your name for a beta request.");
+          throw new Error(j.errorName);
         }
         await submitBetaRequest({
           email,
@@ -78,20 +68,20 @@ export function JoinSection() {
           message: note || undefined,
           interest,
         });
-        setFeedback("Beta request received. We'll review and get back to you.");
+        setFeedback(j.successBeta);
       }
       setStatus("success");
       resetForm();
     } catch (err) {
       setStatus("error");
-      setFeedback(err instanceof Error ? err.message : "Something went wrong");
+      setFeedback(err instanceof Error ? err.message : j.errorGeneric);
     }
   }
 
   return (
     <section
       id="join"
-      className="relative scroll-mt-20 overflow-hidden border-t border-white/5 py-20 sm:py-28"
+      className="relative scroll-mt-20 overflow-hidden border-t border-border py-20 sm:py-28"
     >
       {/* Legacy anchors still used in older links */}
       <span id="waitlist" className="absolute -top-20" aria-hidden />
@@ -102,27 +92,28 @@ export function JoinSection() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(255,71,87,0.12),transparent_50%)]"
       />
 
-      <div className="relative mx-auto max-w-3xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-3xl px-5 2xl:max-w-4xl sm:px-8">
         <Reveal className="text-center">
           <p className="text-sm font-medium tracking-[0.18em] text-accent uppercase">
-            Early access
+            {j.kicker}
           </p>
-          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Pick how you want in
+          <h2 className="mt-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-text sm:text-4xl 2xl:text-5xl">
+            {j.title}
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-text-muted">
-            One place to join — choose a quick notify, or apply for hands-on beta.
+            {j.sub}
           </p>
         </Reveal>
 
         <Reveal delay={80} className="mt-10">
           <div
             role="tablist"
-            aria-label="Access path"
+            aria-label={j.tablistLabel}
             className="grid gap-3 sm:grid-cols-2"
           >
             {PATHS.map((item) => {
               const selected = path === item.id;
+              const copy = j.paths[item.id];
               const Icon = item.icon;
               return (
                 <button
@@ -136,10 +127,10 @@ export function JoinSection() {
                     setFeedback("");
                   }}
                   className={cn(
-                    "rounded-2xl border p-4 text-left transition sm:p-5",
+                    "rounded-2xl border p-4 text-start transition sm:p-5",
                     selected
                       ? "border-accent/60 bg-accent/[0.1] shadow-[0_0_0_1px_rgba(255,71,87,0.25)]"
-                      : "border-white/10 bg-white/[0.02] hover:border-white/20 hover:bg-white/[0.04]",
+                      : "border-border bg-bg-soft hover:border-text/30",
                   )}
                 >
                   <div className="flex items-start gap-3">
@@ -148,17 +139,17 @@ export function JoinSection() {
                         "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl",
                         selected
                           ? "bg-accent text-white"
-                          : "bg-white/5 text-white/50",
+                          : "bg-bg-soft text-text-muted",
                       )}
                     >
                       <Icon size={18} />
                     </span>
                     <span>
-                      <span className="block text-sm font-semibold text-white">
-                        {item.title}
+                      <span className="block text-sm font-semibold text-text">
+                        {copy.title}
                       </span>
                       <span className="mt-1 block text-xs leading-relaxed text-text-muted sm:text-[13px]">
-                        {item.blurb}
+                        {copy.blurb}
                       </span>
                     </span>
                   </div>
@@ -171,64 +162,46 @@ export function JoinSection() {
         <Reveal delay={140} className="mt-6">
           <form
             onSubmit={onSubmit}
-            className="rounded-2xl border border-white/10 bg-bg-elevated/90 p-6 backdrop-blur sm:p-8"
+            className="rounded-2xl border border-border bg-bg-elevated/90 p-6 backdrop-blur sm:p-8"
           >
             <p className="mb-5 text-sm text-text-muted">
-              {path === "notify" ? (
-                <>
-                  <span className="font-medium text-white/80">Notify me</span>
-                  {" — "}email is enough. Name is optional.
-                </>
-              ) : (
-                <>
-                  <span className="font-medium text-white/80">Beta application</span>
-                  {" — "}we review these in small cohorts.
-                </>
-              )}
+              <span className="font-medium text-text">
+                {path === "notify" ? j.formLeadNotifyTitle : j.formLeadBetaTitle}
+              </span>
+              {" — "}
+              {path === "notify" ? j.formLeadNotify : j.formLeadBeta}
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block text-sm text-text-muted sm:col-span-2 sm:col-start-1">
-                Email
+                {j.email}
                 <input
                   required
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@email.com"
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
+                  className="mt-1.5 w-full rounded-xl border border-border bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
                 />
               </label>
 
               <label className="block text-sm text-text-muted sm:col-span-2">
-                {path === "beta" ? (
-                  <>Full name</>
-                ) : (
-                  <>
-                    Name <span className="text-zinc-600">(optional)</span>
-                  </>
-                )}
+                {path === "beta" ? j.fullName : `${j.nameOptional} ${j.optional}`}
                 <input
                   required={path === "beta"}
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="Alex Rivera"
-                  className="mt-1.5 w-full rounded-xl border border-white/10 bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
+                  className="mt-1.5 w-full rounded-xl border border-border bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
                 />
               </label>
             </div>
 
             <fieldset className="mt-4">
-              <legend className="text-sm text-text-muted">I&apos;m joining as</legend>
+              <legend className="text-sm text-text-muted">{j.joiningAs}</legend>
               <div className="mt-2 flex flex-wrap gap-2">
-                {(
-                  [
-                    ["consumer", "Shopper"],
-                    ["brand", "Brand"],
-                    ["both", "Both"],
-                  ] as const
-                ).map(([value, label]) => (
+                {INTERESTS.map((value) => (
                   <button
                     key={value}
                     type="button"
@@ -237,10 +210,10 @@ export function JoinSection() {
                       "rounded-full px-3.5 py-1.5 text-sm transition",
                       interest === value
                         ? "bg-accent text-white"
-                        : "border border-white/10 bg-white/5 text-text-muted hover:text-text",
+                        : "border border-border bg-bg-soft text-text-muted hover:text-text",
                     )}
                   >
-                    {label}
+                    {j.interests[value]}
                   </button>
                 ))}
               </div>
@@ -249,23 +222,23 @@ export function JoinSection() {
             {path === "beta" ? (
               <div className="animate-fade-up mt-4 space-y-4">
                 <label className="block text-sm text-text-muted">
-                  Company <span className="text-zinc-600">(optional)</span>
+                  {j.company} <span className="text-zinc-600">{j.optional}</span>
                   <input
                     type="text"
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="Acme Co"
-                    className="mt-1.5 w-full rounded-xl border border-white/10 bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
+                    className="mt-1.5 w-full rounded-xl border border-border bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
                   />
                 </label>
                 <label className="block text-sm text-text-muted">
-                  Why Vouch? <span className="text-zinc-600">(optional)</span>
+                  {j.whyVouch} <span className="text-zinc-600">{j.optional}</span>
                   <textarea
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     rows={3}
-                    placeholder="What would you use Vouch for?"
-                    className="mt-1.5 w-full resize-y rounded-xl border border-white/10 bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
+                    placeholder={j.notePlaceholder}
+                    className="mt-1.5 w-full resize-y rounded-xl border border-border bg-bg-soft px-4 py-3 text-text outline-none ring-accent/40 placeholder:text-zinc-500 focus:ring-2"
                   />
                 </label>
               </div>

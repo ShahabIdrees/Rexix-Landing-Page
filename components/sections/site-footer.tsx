@@ -1,9 +1,13 @@
+"use client";
+
 import Image from "next/image";
+import { useI18n } from "@/lib/i18n";
 
 export function SiteFooter() {
+  const { dict } = useI18n();
   return (
-    <footer className="border-t border-white/5 py-12">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+    <footer className="border-t border-border py-12">
+      <div className="mx-auto flex max-w-6xl 2xl:max-w-[min(92vw,104rem)] flex-col gap-6 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
           <Image
             src="/vouch-wordmark-dark.png"
@@ -13,26 +17,26 @@ export function SiteFooter() {
             className="object-contain opacity-90"
           />
           <p className="mt-2 max-w-xs text-sm text-text-muted">
-            Honest product reviews for people who hate guessing.
+            {dict.footer.tagline}
           </p>
         </div>
         <div className="flex flex-wrap gap-5 text-sm text-text-muted">
           <a href="/#features" className="hover:text-text">
-            Features
+            {dict.footer.features}
           </a>
           <a href="/#story" className="hover:text-text">
-            Story
+            {dict.footer.story}
           </a>
           <a href="/#join" className="hover:text-text">
-            Early access
+            {dict.footer.earlyAccess}
           </a>
           <a href="/privacy" className="hover:text-text">
-            Privacy
+            {dict.footer.privacy}
           </a>
         </div>
       </div>
-      <p className="mx-auto mt-8 max-w-6xl px-5 text-xs text-zinc-600 sm:px-8">
-        © {new Date().getFullYear()} Vouch. All rights reserved.
+      <p className="mx-auto mt-8 max-w-6xl 2xl:max-w-[min(92vw,104rem)] px-5 text-xs text-text-muted/60 sm:px-8">
+        © {new Date().getFullYear()} Vouch. {dict.footer.rights}
       </p>
     </footer>
   );
