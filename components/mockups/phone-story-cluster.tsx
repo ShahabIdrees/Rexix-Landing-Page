@@ -53,15 +53,6 @@ export function PhoneStoryCluster({
         aria-label={dict.cluster.aria}
       >
         {/* Ambient glow behind phones */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 left-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,71,87,0.28) 0%, rgba(255,71,87,0.08) 45%, transparent 70%)",
-            filter: "blur(40px)",
-          }}
-        />
 
         {FRAMES.map((frame, index) => {
           const text = dict.cluster.frames[index];
@@ -86,7 +77,8 @@ export function PhoneStoryCluster({
               aria-label={text.label}
               aria-pressed={isCenter}
               onClick={() => setActive(index)}
-              className="absolute bottom-0 left-1/2 origin-bottom transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              data-active={isCenter}
+              className="phone-cluster-frame absolute bottom-0 left-1/2 origin-bottom transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 transform: `translateX(-50%) translateX(${translateX}) rotate(${rotate}) scale(${scale})`,
                 zIndex: z,
@@ -96,8 +88,7 @@ export function PhoneStoryCluster({
               <div
                 className={cn(
                   "transition-shadow duration-700",
-                  isCenter &&
-                    "drop-shadow-[0_30px_60px_rgba(255,71,87,0.25)]",
+                  isCenter && "drop-shadow-xl",
                 )}
               >
                 <div className="relative h-[min(470px,60vh)] w-[231px] sm:h-[min(560px,72vh)] sm:w-[275px] lg:h-[min(600px,78vh)] lg:w-[295px]">
