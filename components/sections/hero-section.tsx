@@ -62,7 +62,7 @@ export function HeroSection({ stats }: Props) {
             <span className="hero-title-accent">{hero.titleAccent}</span>
           </h1>
 
-          <div className="relative mt-5 h-12 max-w-md overflow-hidden">
+          <div className="hero-copy-rotator relative mt-5 h-12 max-w-md overflow-hidden">
             {hero.lines.map((text, i) => (
               <p
                 key={text}
@@ -78,7 +78,7 @@ export function HeroSection({ stats }: Props) {
             ))}
           </div>
 
-          <p className="mt-2 max-w-md text-sm leading-relaxed text-text-muted sm:text-base">
+          <p className="hero-copy-sub mt-2 max-w-md text-sm leading-relaxed text-text-muted sm:text-base">
             {hero.sub}
           </p>
 

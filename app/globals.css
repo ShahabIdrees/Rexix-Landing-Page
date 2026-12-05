@@ -31,6 +31,29 @@
 :root[data-lang="ur"] body {
   line-height: 1.7;
 }
+:root[data-lang="ur"] #top h1 {
+  max-width: 14ch;
+  font-size: clamp(2.25rem, 8.5vw, 5rem);
+  line-height: 1.35;
+  font-weight: 700;
+}
+:root[data-lang="ur"] #top .hero-copy-rotator {
+  height: 4rem;
+}
+:root[data-lang="ur"] #top .hero-copy-rotator p {
+  font-size: 0.95rem;
+  line-height: 1.85;
+  transition: none;
+}
+:root[data-lang="ur"] #top .hero-copy-sub {
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+@media (max-width: 639px) {
+  :root[data-lang="ur"] #top .hero-copy-rotator {
+    height: 4.75rem;
+  }
+}
 
 :root[data-theme="dark"] {
   color-scheme: dark;
