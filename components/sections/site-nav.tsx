@@ -82,7 +82,8 @@ export function SiteNav() {
             href="/#join"
             className="shrink-0 whitespace-nowrap rounded-full bg-accent px-3 py-2 text-xs font-semibold text-white shadow-[0_0_24px_rgba(254,71,87,0.35)] transition hover:brightness-110 sm:px-4 sm:text-sm"
           >
-            {dict.nav.earlyAccess}
+            <span className="sm:hidden">{dict.nav.join}</span>
+            <span className="hidden sm:inline">{dict.nav.earlyAccess}</span>
           </a>
         </div>
       </div>
