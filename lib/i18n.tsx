@@ -5,7 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 
@@ -525,21 +525,43 @@ const I18nContext = createContext<I18nContextValue>({
   dict: en,
 });
 
-function initialLang(): Lang {
+const languageListeners = new Set<() => void>();
+
+function getLanguageSnapshot(): Lang {
+  if (typeof window === "undefined") return "en";
+
+  try {
+    const stored = window.localStorage.getItem(STORAGE_KEY);
+    if (stored === "ur" || stored === "en") return stored;
+  } catch {}
+
+  return document.documentElement.dataset.lang === "ur" ? "ur" : "en";
+}
+
+function getServerLanguageSnapshot(): Lang {
   return "en";
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(initialLang);
+function subscribeToLanguage(listener: () => void) {
+  languageListeners.add(listener);
+  window.addEventListener("storage", listener);
 
-  useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      const current = document.documentElement.dataset.lang;
-      const next = stored === "ur" || stored === "en" ? stored : current;
-      if (next === "ur" || next === "en") setLangState(next);
-    } catch {}
-  }, []);
+  return () => {
+    languageListeners.delete(listener);
+    window.removeEventListener("storage", listener);
+  };
+}
+
+function notifyLanguageListeners() {
+  languageListeners.forEach((listener) => listener());
+}
+
+export function I18nProvider({ children }: { children: ReactNode }) {
+  const lang = useSyncExternalStore(
+    subscribeToLanguage,
+    getLanguageSnapshot,
+    getServerLanguageSnapshot,
+  );
 
   useEffect(() => {
     document.documentElement.dataset.lang = lang;
@@ -548,10 +570,13 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, [lang]);
 
   const setLang = useCallback((next: Lang) => {
-    setLangState(next);
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      window.localStorage.setItem(STORAGE_KEY, next);
     } catch {}
+    document.documentElement.dataset.lang = next;
+    document.documentElement.lang = next;
+    document.documentElement.dir = next === "ur" ? "rtl" : "ltr";
+    notifyLanguageListeners();
   }, []);
 
   return (
