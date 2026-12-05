@@ -1,5 +1,10 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, DM_Sans, Instrument_Serif } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  DM_Sans,
+  Instrument_Serif,
+  Noto_Sans_Arabic,
+} from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { I18nProvider } from "@/lib/i18n";
 import "./globals.css";
@@ -21,6 +26,11 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-serif",
   weight: "400",
   style: ["normal", "italic"],
+});
+
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ["arabic"],
+  variable: "--font-urdu",
 });
 
 export const metadata: Metadata = {
@@ -47,7 +57,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable} bg-bg`}
+      className={`${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable} ${notoArabic.variable} bg-bg`}
     >
       <body className="min-h-dvh overflow-x-hidden bg-bg font-[family-name:var(--font-body)] text-text antialiased">
         <script
