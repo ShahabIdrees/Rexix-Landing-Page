@@ -123,13 +123,11 @@ export function HeroSection({ stats }: Props) {
 
         <div
           className={cn(
-            "hero-visual relative -mt-20 flex min-h-[300px] items-center justify-center transition-all duration-1000 ease-out sm:mt-0 sm:min-h-[540px] lg:min-h-[680px] lg:justify-end",
+            "hero-visual relative mt-3 flex min-h-[380px] items-center justify-center transition-all duration-1000 ease-out sm:mt-0 sm:min-h-[540px] lg:min-h-[680px] lg:justify-end",
             entered ? "translate-x-0 opacity-100" : "translate-x-8 opacity-0",
           )}
           style={{ transitionDelay: "160ms" }}
         >
-          <div aria-hidden className="hero-orbit hero-orbit--outer" />
-          <div aria-hidden className="hero-orbit hero-orbit--inner" />
           <div aria-hidden className="hero-sticker hero-sticker--top animate-float">
             <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent text-white"><Star size={15} fill="currentColor" /></span>
             <span><strong className="block text-sm">Real reviews</strong><small className="text-text-muted">People, not promos</small></span>

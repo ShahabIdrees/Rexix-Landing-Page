@@ -66,11 +66,7 @@ body {
 }
 ::selection { background: var(--accent); color: #fff; }
 
-.hero-shell {
-  background:
-    radial-gradient(ellipse at 83% 48%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 37%),
-    var(--bg);
-}
+.hero-shell { background: var(--bg); }
 .hero-grid {
   opacity: 0.22;
   background-image: radial-gradient(color-mix(in srgb, var(--text-muted) 40%, transparent) 0.7px, transparent 0.7px);
@@ -85,18 +81,6 @@ body {
   letter-spacing: -0.035em;
 }
 .hero-visual { isolation: isolate; }
-.hero-orbit {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-}
-.hero-orbit--outer { width: min(90%, 590px); }
-.hero-orbit--inner { width: min(72%, 470px); border-style: dashed; animation: orbit-turn 48s linear infinite; }
 .hero-sticker {
   position: absolute;
   z-index: 20;
@@ -136,7 +120,6 @@ body {
   from { opacity: 0; transform: translateY(18px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
-@keyframes orbit-turn { to { transform: translate(-50%, -50%) rotate(360deg); } }
 .animate-float { animation: float-y 5.5s ease-in-out infinite; }
 .animate-float-delayed { animation: float-y 6.2s ease-in-out infinite 0.8s; }
 .animate-fade-up { animation: fade-up 0.55s ease-out both; }
@@ -157,8 +140,9 @@ body {
 .reveal-in { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 639px) {
-  .hero-sticker--top { top: 7%; left: -1%; }
+  .hero-sticker--top { top: 0; left: 50%; transform: translateX(-50%); white-space: nowrap; }
   .hero-sticker--bottom { right: -1%; bottom: 8%; }
+  .phone-cluster-frame[data-active="false"] { opacity: 0 !important; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
