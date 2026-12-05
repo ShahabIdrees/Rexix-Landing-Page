@@ -58,7 +58,7 @@ export function PhoneStoryCluster({
           className="pointer-events-none absolute top-1/2 left-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full"
           style={{
             background:
-              "radial-gradient(circle, rgba(255,71,87,0.28) 0%, rgba(255,71,87,0.08) 45%, transparent 70%)",
+              "radial-gradient(circle, rgba(254,71,87,0.28) 0%, rgba(254,71,87,0.08) 45%, transparent 70%)",
             filter: "blur(40px)",
           }}
         />
@@ -97,7 +97,7 @@ export function PhoneStoryCluster({
                 className={cn(
                   "transition-shadow duration-700",
                   isCenter &&
-                    "drop-shadow-[0_30px_60px_rgba(255,71,87,0.25)]",
+                    "drop-shadow-[0_30px_60px_rgba(254,71,87,0.25)]",
                 )}
               >
                 <div className="relative h-[min(470px,60vh)] w-[231px] sm:h-[min(560px,72vh)] sm:w-[275px] lg:h-[min(600px,78vh)] lg:w-[295px]">

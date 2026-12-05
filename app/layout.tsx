@@ -46,7 +46,8 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable}`}
+      suppressHydrationWarning
+      className={`${displayFont.variable} ${dmSans.variable} ${instrumentSerif.variable} bg-bg`}
     >
       <body className="min-h-dvh overflow-x-hidden bg-bg font-[family-name:var(--font-body)] text-text antialiased">
         <script

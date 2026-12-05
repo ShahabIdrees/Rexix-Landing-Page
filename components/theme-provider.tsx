@@ -26,13 +26,20 @@ const ThemeContext = createContext<ThemeContextValue>({
 });
 
 function initialTheme(): Theme {
-  if (typeof document === "undefined") return "dark";
-  const attr = document.documentElement.dataset.theme;
-  return attr === "light" ? "light" : "dark";
+  return "dark";
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>(initialTheme);
+
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const current = document.documentElement.dataset.theme;
+      const next = stored === "light" || stored === "dark" ? stored : current;
+      if (next === "light" || next === "dark") setThemeState(next);
+    } catch {}
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

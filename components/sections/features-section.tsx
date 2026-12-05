@@ -31,7 +31,7 @@ const MOMENTS = [
 export function FeaturesSection() {
   const { dict } = useI18n();
   return (
-    <section id="features" className="relative overflow-hidden border-t border-border py-20 sm:py-28">
+    <section id="features" className="relative overflow-hidden border-t border-border bg-bg-elevated py-16 sm:py-20">
       <div
         aria-hidden
         className="pointer-events-none absolute top-0 right-0 h-72 w-72 translate-x-1/3 -translate-y-1/4 rounded-full bg-accent/10 blur-3xl"

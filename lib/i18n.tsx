@@ -526,15 +526,23 @@ const I18nContext = createContext<I18nContextValue>({
 });
 
 function initialLang(): Lang {
-  if (typeof document === "undefined") return "en";
-  const attr = document.documentElement.dataset.lang;
-  return attr === "ur" ? "ur" : "en";
+  return "en";
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initialLang);
 
   useEffect(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const current = document.documentElement.dataset.lang;
+      const next = stored === "ur" || stored === "en" ? stored : current;
+      if (next === "ur" || next === "en") setLangState(next);
+    } catch {}
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.lang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
   }, [lang]);

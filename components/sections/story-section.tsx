@@ -191,11 +191,11 @@ export function StorySection() {
       </div>
 
       {/* Desktop: scroll-driven sticky story — each chapter gets ~one viewport */}
-      <div className="lg:[min-height:300vh]">
+      <div className="lg:[min-height:240vh]">
       <div className="sticky top-0 hidden min-h-dvh items-center overflow-hidden lg:flex">
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(255,71,87,0.08),transparent_55%)]"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_40%,rgba(254,71,87,0.08),transparent_55%)]"
         />
 
         <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:py-20 2xl:max-w-[min(92vw,104rem)]">
