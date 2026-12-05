@@ -9,7 +9,7 @@
   --text: #251820;
   --text-muted: #766970;
   --border: color-mix(in srgb, var(--text-muted) 18%, transparent);
-  --accent: #e83262;
+  --accent: #FE4757;
   --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
   --star: var(--accent);
   --like: var(--accent);
@@ -31,7 +31,7 @@
   --text: #fff8fa;
   --text-muted: #c0adb8;
   --border: color-mix(in srgb, var(--text-muted) 20%, transparent);
-  --accent: #ff6688;
+  --accent: #FE4757;
   --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 

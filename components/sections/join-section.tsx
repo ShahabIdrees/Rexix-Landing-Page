@@ -89,7 +89,7 @@ export function JoinSection() {
 
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(255,71,87,0.12),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(254,71,87,0.12),transparent_50%)]"
       />
 
       <div className="relative mx-auto max-w-3xl px-5 2xl:max-w-4xl sm:px-8">
@@ -129,7 +129,7 @@ export function JoinSection() {
                   className={cn(
                     "rounded-2xl border p-4 text-start transition sm:p-5",
                     selected
-                      ? "border-accent/60 bg-accent/[0.1] shadow-[0_0_0_1px_rgba(255,71,87,0.25)]"
+                      ? "border-accent/60 bg-accent/[0.1] shadow-[0_0_0_1px_rgba(254,71,87,0.25)]"
                       : "border-border bg-bg-soft hover:border-text/30",
                   )}
                 >
@@ -247,7 +247,7 @@ export function JoinSection() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="mt-6 w-full rounded-full bg-accent py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(255,71,87,0.3)] transition hover:brightness-110 disabled:opacity-60"
+              className="mt-6 w-full rounded-full bg-accent py-3 text-sm font-semibold text-white shadow-[0_0_28px_rgba(254,71,87,0.3)] transition hover:brightness-110 disabled:opacity-60"
             >
               {submitLabel}
             </button>

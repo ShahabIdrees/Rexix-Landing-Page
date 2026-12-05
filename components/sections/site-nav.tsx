@@ -80,7 +80,7 @@ export function SiteNav() {
           </button>
           <a
             href="/#join"
-            className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,71,87,0.35)] transition hover:brightness-110"
+            className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(254,71,87,0.35)] transition hover:brightness-110"
           >
             {dict.nav.earlyAccess}
           </a>

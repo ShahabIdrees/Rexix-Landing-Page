@@ -28,7 +28,7 @@ export function HowItWorksSection() {
     <section id="how" className="relative border-t border-border py-16 sm:py-20">
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(255,71,87,0.1),transparent_50%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_30%_0%,rgba(254,71,87,0.1),transparent_50%)]"
       />
       <div className="relative mx-auto max-w-6xl 2xl:max-w-[min(92vw,104rem)] px-5 sm:px-8">
         <Reveal className="max-w-2xl">

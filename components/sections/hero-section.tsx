@@ -85,7 +85,7 @@ export function HeroSection({ stats }: Props) {
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <a
               href="#join"
-              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(237,49,95,0.24)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
+              className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-white shadow-[0_12px_30px_rgba(254,71,87,0.24)] transition duration-300 hover:-translate-y-0.5 hover:brightness-105"
             >
               {hero.ctaEarly}
               <ArrowDownRight size={17} className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
