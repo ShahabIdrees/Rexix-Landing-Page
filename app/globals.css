@@ -260,3 +260,19 @@ body {
 [dir="rtl"] [class*="tracking-"] {
   letter-spacing: 0 !important;
 }
+
+/* Faint dot grid behind the hero, faded at the edges */
+.hero-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--text) 14%, transparent) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 30%, transparent 75%);
+}
+
+/* Swipe rows: keep the gesture, hide the bar */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { VouchLogo } from "@/components/brand/vouch-logo";
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "@/components/theme-provider";
@@ -9,8 +9,12 @@ import { cn } from "@/lib/utils";
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
+  // Server renders without knowing the stored theme; match it until mounted.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang, dict } = useI18n();
+  const isDark = mounted ? theme === "dark" : true;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -29,30 +33,24 @@ export function SiteNav() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl 2xl:max-w-[min(92vw,104rem)] items-center justify-between px-5 sm:px-8">
-        <a href="/#top" className="flex items-center gap-2">
-          <Image
-            src="/vouch-wordmark-dark.png"
-            alt="Vouch"
-            width={112}
-            height={32}
-            priority
-            className="object-contain"
-          />
+        <a href="/#top" aria-label={dict.nav.home} className="flex items-center">
+          <VouchLogo />
         </a>
 
-        <nav className="hidden items-center gap-8 text-sm text-text-muted md:flex">
-          <a href="/#story" className="transition hover:text-text">
-            {dict.nav.story}
-          </a>
-          <a href="/#features" className="transition hover:text-text">
-            {dict.nav.features}
-          </a>
-          <a href="/#how" className="transition hover:text-text">
-            {dict.nav.how}
-          </a>
-          <a href="/#join" className="transition hover:text-text">
-            {dict.nav.join}
-          </a>
+        <nav className="hidden items-center gap-7 text-sm text-text-muted lg:flex">
+          {(
+            [
+              ["problem", dict.nav.problem],
+              ["how", dict.nav.how],
+              ["features", dict.nav.features],
+              ["brands", dict.nav.brands],
+              ["faq", dict.nav.faq],
+            ] as const
+          ).map(([id, label]) => (
+            <a key={id} href={`/#${id}`} className="transition hover:text-text">
+              {label}
+            </a>
+          ))}
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -79,14 +77,14 @@ export function SiteNav() {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === "dark" ? dict.nav.themeToLight : dict.nav.themeToDark}
+            aria-label={isDark ? dict.nav.themeToLight : dict.nav.themeToDark}
             className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-bg-soft text-text-muted transition hover:text-text"
           >
-            {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
+            {isDark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <a
             href="/#join"
-            className="rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white shadow-[0_0_24px_rgba(255,71,87,0.35)] transition hover:brightness-110"
+            className="hidden rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white sm:inline-flex shadow-[0_0_24px_rgba(255,71,87,0.35)] transition hover:brightness-110"
           >
             {dict.nav.earlyAccess}
           </a>
