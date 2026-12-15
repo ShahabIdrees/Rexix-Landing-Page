@@ -1,42 +1,34 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Vouch mark: a speech bubble (a review) carrying a check (someone vouches
- * for it). Drawn in SVG so it stays crisp and follows the accent colour.
+ * Vouch mark: the speech-bubble icon, in light/dark variants swapped via
+ * `data-theme` on <html> (see .logo-light/.logo-dark in globals.css).
  */
 export function VouchMark({ className }: { className?: string }) {
+  const cls = cn("h-7 w-7 shrink-0 object-contain", className);
   return (
-    <svg
-      viewBox="0 0 32 32"
-      aria-hidden
-      className={cn("h-7 w-7 shrink-0", className)}
-    >
-      <path
-        d="M8 3h16a5 5 0 0 1 5 5v11a5 5 0 0 1-5 5h-6.6l-5.2 4.6c-.8.7-2.2.1-2.2-1V24H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Z"
-        fill="var(--accent)"
-      />
-      <path
-        d="m10.2 13.8 3.6 3.6 7.9-7.9"
-        fill="none"
-        stroke="#fff"
-        strokeWidth="2.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
+    <span className="inline-flex items-center" dir="ltr">
+      <img src="/vouch-mark-light.png" alt="Vouch" className={cn(cls, "logo-light")} />
+      <img src="/vouch-mark-dark.png" alt="Vouch" className={cn(cls, "logo-dark")} />
+    </span>
   );
 }
 
+/** Full logo lockup (mark + wordmark) with theme-aware variants. */
 export function VouchLogo({ className }: { className?: string }) {
+  const cls = cn("h-11 w-auto object-contain", className);
   return (
-    <span
-      className={cn("inline-flex items-center gap-2", className)}
-      dir="ltr"
-    >
-      <VouchMark />
-      <span className="font-[family-name:var(--font-display)] text-[1.35rem] leading-none font-extrabold tracking-tight text-text">
-        Vouch
-      </span>
+    <span className="inline-flex items-center" dir="ltr">
+      <img
+        src="/vouch-logo-full-light.png"
+        alt="Vouch"
+        className={cn(cls, "logo-light")}
+      />
+      <img
+        src="/vouch-logo-full-dark.png"
+        alt="Vouch"
+        className={cn(cls, "logo-dark")}
+      />
     </span>
   );
 }

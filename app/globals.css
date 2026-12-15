@@ -164,6 +164,11 @@ body {
 .app-shot-dark { display: none; }
 :root[data-theme="dark"] .app-shot-light { display: none; }
 :root[data-theme="dark"] .app-shot-dark { display: block; }
+
+.logo-light { display: block; }
+.logo-dark { display: none; }
+:root[data-theme="dark"] .logo-light { display: none; }
+:root[data-theme="dark"] .logo-dark { display: block; }
 .reveal-base {
   opacity: 0;
   transform: translateY(28px);

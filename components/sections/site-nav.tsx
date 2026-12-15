@@ -32,7 +32,7 @@ export function SiteNav() {
           : "bg-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl 2xl:max-w-[min(92vw,104rem)] items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-[4.5rem] max-w-6xl 2xl:max-w-[min(92vw,104rem)] items-center justify-between px-5 sm:px-8">
         <a href="/#top" aria-label={dict.nav.home} className="flex items-center">
           <VouchLogo />
         </a>

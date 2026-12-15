@@ -13,7 +13,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteNav />
-      <main className="relative min-h-dvh overflow-hidden pt-16">
+      <main className="relative min-h-dvh overflow-hidden pt-20">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-bg"

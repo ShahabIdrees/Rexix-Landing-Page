@@ -30,7 +30,7 @@ export function HeroSection({ stats }: Props) {
   return (
     <section
       id="top"
-      className="relative flex flex-col overflow-hidden pt-24 pb-12 lg:min-h-dvh lg:pt-16 lg:pb-16"
+      className="relative flex flex-col overflow-hidden pt-24 pb-12 lg:min-h-dvh lg:pt-20 lg:pb-16"
     >
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-bg" />
       <div
