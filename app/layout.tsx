@@ -34,16 +34,13 @@ const notoArabic = Noto_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: "Vouch — Honest product reviews, finally",
+  title: "Vouch — Real reviews from people who actually bought it",
   description:
-    "Vouch is the consumer review platform where real experiences cut through marketing noise. Join the beta.",
-  icons: {
-    icon: "/vouch-mark-dark.png",
-  },
+    "Vouch is a social app for honest, photo-backed product reviews. See what a product is really like before you buy. Available in English and Urdu.",
   openGraph: {
-    title: "Vouch — Honest product reviews, finally",
+    title: "Vouch — Real reviews from people who actually bought it",
     description:
-      "Discover products through real consumer reviews. Join the Vouch beta.",
+      "Honest, photo-backed product reviews from real owners. Join the Vouch beta.",
     type: "website",
   },
 };
